@@ -1,158 +1,129 @@
-# Military Asset Management System (MAMS)
+# Military Asset Management System
 
-A full-stack React + Node.js application for managing military assets across multiple bases with role-based access control.
+Welcome! This is a web application built to help military installations manage their assets across multiple bases. Think of it as a central hub where admins, commanders, and logistics personnel can track equipment, request transfers, assign items to personnel, and keep a complete audit trail of everything that happens.
 
----
+## What You'll Need
 
-## Tech Stack
+- **Node.js** (version 18 or newer)
+- **MongoDB** running on your machine (by default it looks for `mongodb://localhost:27017`)
 
-- **Frontend**: React 18, React Router v6, Recharts, Axios
-- **Backend**: Node.js, Express, Mongoose
-- **Database**: MongoDB
-- **Auth**: JWT (jsonwebtoken) + bcryptjs
+## What's Inside
 
----
+We built this with popular, reliable tech:
+- **React 18** for a fast, responsive frontend
+- **Node.js & Express** powering the backend
+- **MongoDB** for data storage
+- **JWT tokens** for secure authentication with password hashing
 
-## Roles & Permissions
+## Who Can Do What?
+
+The system has three main user roles, each with different abilities:
 
 | Feature | Admin | Commander | Logistics |
 |---|---|---|---|
-| Dashboard | ✅ All bases | ✅ Own base | ✅ Own base |
-| View Assets | ✅ All bases | ✅ Own base | ✅ Own base |
+| Dashboard | ✅ See all bases | ✅ See own base | ✅ See own base |
+| View Assets | ✅ All bases | ✅ Own base only | ✅ Own base only |
 | Create/Edit Assets | ✅ | ✗ | ✅ |
 | Delete Assets | ✅ | ✗ | ✗ |
-| Request Transfer | ✅ | ✅ | ✅ |
-| Approve/Reject Transfer | ✅ | ✅ | ✗ |
-| Assignments | ✅ | View only | ✅ Full |
-| Purchases | ✅ | ✗ | ✅ |
-| Audit Log | ✅ | ✅ Own base | ✗ |
-| User Management | ✅ | ✗ | ✗ |
+| Request Transfers | ✅ | ✅ | ✅ |
+| Approve/Reject Transfers | ✅ | ✅ | ✗ |
+| Manage Assignments | ✅ | View only | ✅ Full access |
+| Record Purchases | ✅ | ✗ | ✅ |
+| View Audit History | ✅ | ✅ Own base | ✗ |
+| Manage Users | ✅ | ✗ | ✗ |
 
----
-
-## Project Structure
+## Folder Layout
 
 ```
 military-asset-mgmt/
-├── backend/
-│   ├── models/
-│   │   ├── User.js
-│   │   ├── Base.js
-│   │   ├── Asset.js
-│   │   ├── Transfer.js
-│   │   ├── Assignment.js
-│   │   ├── Purchase.js
-│   │   └── AuditLog.js
-│   ├── routes/
-│   │   ├── auth.js
-│   │   ├── bases.js
-│   │   ├── assets.js
-│   │   ├── transfers.js
-│   │   ├── assignments.js
-│   │   ├── purchases.js
-│   │   └── audit.js
-│   ├── middleware/
-│   │   ├── auth.js         (JWT protect + authorize)
-│   │   └── auditLogger.js  (action logging helper)
-│   ├── server.js
-│   ├── seed.js
-│   └── .env.example
-└── frontend/
+├── backend/                    # The server/API
+│   ├── models/                 # Database schemas
+│   ├── routes/                 # API endpoints
+│   ├── middleware/             # JWT auth & logging
+│   ├── server.js               # Main server file
+│   ├── seed.js                 # Demo data generator
+│   └── package.json
+│
+└── client/                     # The web interface
     └── src/
-        ├── pages/
-        │   ├── LoginPage.js
-        │   ├── Dashboard.js
-        │   ├── AssetsPage.js
-        │   ├── TransfersPage.js
-        │   ├── AssignmentsPage.js
-        │   ├── PurchasesPage.js
-        │   └── AuditPage.js
-        ├── components/
-        │   └── Layout.js
-        ├── context/
-        │   └── AuthContext.js
-        ├── api.js
-        ├── App.js
-        └── index.css
+        ├── pages/              # Login, Dashboard, Assets, etc.
+        ├── components/         # Reusable UI components
+        ├── context/            # User auth state
+        ├── api.js              # Calls to backend
+        └── package.json
 ```
 
----
+## Getting Started
 
-## Setup & Run
+### First Time Setup
 
-### Prerequisites
-- Node.js 18+
-- MongoDB running locally (default: `mongodb://localhost:27017`)
-
-### 1. Backend
-
+**Step 1: Backend**
 ```bash
 cd backend
 npm install
-cp .env.example .env     # edit JWT_SECRET if needed
-node seed.js             # seeds demo data (3 bases, 5 users, 13 assets)
-npm run dev              # runs on http://localhost:5000
+cp .env.example .env           # Use default settings or customize
+node seed.js                   # Loads demo bases, users, and assets
+npm run dev                    # Starts server at http://localhost:5000
 ```
 
-### 2. Frontend
-
+**Step 2: Frontend**
 ```bash
-cd frontend
+cd client
 npm install
-npm start                # runs on http://localhost:3000
+npm start                      # Opens http://localhost:3000 in your browser
 ```
 
-The frontend proxies `/api` requests to `localhost:5000` automatically (configured in `package.json`).
+Done! The frontend automatically talks to your backend server.
 
----
+## Test Drive with Demo Accounts
 
-## Demo Credentials (after seeding)
+After seeding the database, use these credentials to log in:
 
 | Role | Email | Password |
 |---|---|---|
 | Admin | admin@military.gov | admin123 |
-| Commander (Alpha) | commander@military.gov | cmd123 |
-| Logistics (Alpha) | logistics@military.gov | log123 |
-| Commander (Bravo) | commander2@military.gov | cmd123 |
-| Logistics (Bravo) | logistics2@military.gov | log123 |
+| Commander (Base Alpha) | commander@military.gov | cmd123 |
+| Logistics (Base Alpha) | logistics@military.gov | log123 |
+| Commander (Base Bravo) | commander2@military.gov | cmd123 |
+| Logistics (Base Bravo) | logistics2@military.gov | log123 |
 
----
+Just click the demo buttons on the login page for instant access!
 
-## API Endpoints
+## API Overview
 
-### Auth
-- `POST /api/auth/login` — Login
-- `GET  /api/auth/me` — Current user
-- `POST /api/auth/register` — Create user (admin only)
-- `GET  /api/auth/users` — List users (admin only)
+### Authentication
+- `POST /api/auth/login` — User login
+- `GET  /api/auth/me` — Get your profile
+- `POST /api/auth/register` — Create new account (admin only)
+- `GET  /api/auth/users` — List all users (admin only)
 
 ### Bases
-- `GET  /api/bases` — List all bases
-- `POST /api/bases` — Create base (admin only)
-- `PUT  /api/bases/:id` — Update base (admin only)
+- `GET  /api/bases` — Get all military bases
+- `POST /api/bases` — Add a new base (admin only)
+- `PUT  /api/bases/:id` — Update base info (admin only)
 
 ### Assets
-- `GET  /api/assets` — List assets (filter: type, base, status)
-- `GET  /api/assets/summary` — Dashboard stats
-- `POST /api/assets` — Create asset (admin, logistics)
-- `PUT  /api/assets/:id` — Update asset (admin, logistics)
-- `DELETE /api/assets/:id` — Delete asset (admin only)
+- `GET  /api/assets` — View assets with filters
+- `GET  /api/assets/summary` — Quick stats for dashboard
+- `POST /api/assets` — Register new asset
+- `PUT  /api/assets/:id` — Update asset details
+- `DELETE /api/assets/:id` — Remove asset (admin only)
 
-### Transfers
-- `GET  /api/transfers` — List transfers (filter: status)
-- `POST /api/transfers` — Request transfer
-- `PUT  /api/transfers/:id/approve` — Approve (admin, commander)
-- `PUT  /api/transfers/:id/reject` — Reject (admin, commander)
+### Asset Transfers
+- `GET  /api/transfers` — See all transfer requests
+- `POST /api/transfers` — Request to move an asset
+- `PUT  /api/transfers/:id/approve` — Approve a request
+- `PUT  /api/transfers/:id/reject` — Deny a request
 
-### Assignments
-- `GET  /api/assignments` — List assignments (filter: status, asset)
-- `POST /api/assignments` — Create assignment (admin, logistics)
-- `PUT  /api/assignments/:id/return` — Mark returned
-- `PUT  /api/assignments/:id/expend` — Record expenditure
+### Personnel Assignments
+- `GET  /api/assignments` — View who has what
+- `POST /api/assignments` — Assign asset to personnel
+- `PUT  /api/assignments/:id/return` — Confirm return of asset
+- `PUT  /api/assignments/:id/expend` — Record asset as used up
 
 ### Purchases
-- `GET  /api/purchases` — List purchases
-- `POST /api/purchases` — Record purchase (admin, logistics)
+- `GET  /api/purchases` — Purchase history
+- `POST /api/purchases` — Log a new purchase
 
-### Audit
-- `GET  /api/audit` — Paginated audit log (admin, commander)
+### Audit Trail
+- `GET  /api/audit` — Complete activity log (searchable, paginated)
